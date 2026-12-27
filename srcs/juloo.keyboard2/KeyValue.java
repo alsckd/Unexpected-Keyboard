@@ -508,6 +508,8 @@ public final class KeyValue implements Comparable<KeyValue>
 
   /** Keys constants. Keys which are accessed from the application's code. */
   public static final KeyValue ENTER = keyeventKey(0xE00E, KeyEvent.KEYCODE_ENTER, 0);
+  /** The editor's action (search, send, etc..) drawn as the enter key. */
+  public static final KeyValue ACTION_ENTER = eventKey(0xE00E, Event.ACTION, 0);
   public static final KeyValue CONFIG = eventKey(0xE004, Event.CONFIG, FLAG_SMALLER_FONT);
   public static final KeyValue SHIFT = modifierKey(0xE00A, Modifier.SHIFT, FLAG_DOUBLE_TAP_LOCK);
   public static final KeyValue COMPOSE = makeComposePending(0xE016, ComposeKeyData.compose, FLAG_SECONDARY);

@@ -68,7 +68,8 @@ public final class EditorConfig
         // Swap the enter and action keys
         if ((options & EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0)
         {
-          enter_key_replacement = action_key_replacement;
+          enter_key_replacement = Config.globalConfig().enter_icon ?
+            KeyValue.ACTION_ENTER : action_key_replacement;
           action_key_replacement = KeyValue.ENTER;
         }
       }

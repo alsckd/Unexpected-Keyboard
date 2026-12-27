@@ -50,6 +50,11 @@ public final class Config
   /** Size and opacity of the long press symbols when [quiet_labels] is on. */
   public float quiet_label_size; // 0 - 1
   public int quiet_label_opacity; // 0 - 255
+  /** Same for the editing functions. */
+  public float quiet_icon_size; // 0 - 1
+  public int quiet_icon_opacity; // 0 - 255
+  /** Always draw the enter key as an icon instead of the action's name. */
+  public boolean enter_icon;
   // Let the system handle vibration when false.
   public boolean vibrate_custom;
   // Control the vibration if [vibrate_custom] is true.
@@ -156,6 +161,9 @@ public final class Config
     quiet_labels = _prefs.getBoolean("quiet_labels", false);
     quiet_label_size = _prefs.getInt("quiet_label_size", 75) / 100.f;
     quiet_label_opacity = _prefs.getInt("quiet_label_opacity", 50) * 255 / 100;
+    quiet_icon_size = _prefs.getInt("quiet_icon_size", 50) / 100.f;
+    quiet_icon_opacity = _prefs.getInt("quiet_icon_opacity", 50) * 255 / 100;
+    enter_icon = _prefs.getBoolean("enter_icon", false);
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.

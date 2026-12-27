@@ -382,7 +382,7 @@ public class Keyboard2View extends View
           if (k.keys[i] != null
               && (!quiet || isKeyDown || is_main_sublabel(k, i)))
             drawSubLabel(canvas, k.keys[i], x, y, keyW, keyH, i, isKeyDown, tc_key,
-                quiet && !isKeyDown && i == 2);
+                quiet && !isKeyDown);
         }
         drawIndication(canvas, k, x, y, keyW, keyH, _tc);
         x += _keyWidth * k.width;
@@ -491,11 +491,13 @@ public class Keyboard2View extends View
       return;
     float textSize = scaleTextSize(kv, false);
     if (faint)
-      textSize *= _config.quiet_label_size;
+      textSize *= (sub_index == 2) ? _config.quiet_label_size
+        : _config.quiet_icon_size;
     Paint p = tc.sublabel_paint(kv.hasFlagsAny(KeyValue.FLAG_KEY_FONT), labelColor(kv, isKeyDown, true), textSize, a);
     // The paint is shared, its color is set again every time it is used.
     if (faint)
-      p.setAlpha(p.getAlpha() * _config.quiet_label_opacity / 255);
+      p.setAlpha(p.getAlpha() * ((sub_index == 2) ? _config.quiet_label_opacity
+            : _config.quiet_icon_opacity) / 255);
     float subPadding = _config.keyPadding;
     if (v == Vertical.CENTER)
       y += (keyH - p.ascent() - p.descent()) / 2f;
