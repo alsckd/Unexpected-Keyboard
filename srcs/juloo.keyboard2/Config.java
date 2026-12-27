@@ -47,6 +47,9 @@ public final class Config
   public boolean suggestions_enabled;
   /** Only draw the main symbols until Shift or the key itself is pressed. */
   public boolean quiet_labels;
+  /** Size and opacity of the long press symbols when [quiet_labels] is on. */
+  public float quiet_label_size; // 0 - 1
+  public int quiet_label_opacity; // 0 - 255
   // Let the system handle vibration when false.
   public boolean vibrate_custom;
   // Control the vibration if [vibrate_custom] is true.
@@ -151,6 +154,8 @@ public final class Config
     number_row_symbols = number_row.equals("symbols");
     suggestions_enabled = _prefs.getBoolean("suggestions", true);
     quiet_labels = _prefs.getBoolean("quiet_labels", false);
+    quiet_label_size = _prefs.getInt("quiet_label_size", 75) / 100.f;
+    quiet_label_opacity = _prefs.getInt("quiet_label_opacity", 50) * 255 / 100;
     // The baseline for the swipe distance correspond to approximately the
     // width of a key in portrait mode, as most layouts have 10 columns.
     // Multipled by the DPI ratio because most swipes are made in the diagonals.
