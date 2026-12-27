@@ -350,6 +350,7 @@ public class Keyboard2View extends View
               _tc.keyboard_background_paint);
     }
 
+    boolean quiet = should_quiet_labels();
     float y = _tc.margin_top;
     for (KeyboardData.Row row : _keyboard.rows)
     {
@@ -378,7 +379,8 @@ public class Keyboard2View extends View
           drawLabel(canvas, k.keys[0], keyW / 2f + x, y, keyH, isKeyDown, tc_key);
         for (int i = 1; i < 9; i++)
         {
-          if (k.keys[i] != null)
+          if (k.keys[i] != null
+              && (!quiet || isKeyDown || is_main_sublabel(k, i)))
             drawSubLabel(canvas, k.keys[i], x, y, keyW, keyH, i, isKeyDown, tc_key);
         }
         drawIndication(canvas, k, x, y, keyW, keyH, _tc);
@@ -386,6 +388,25 @@ public class Keyboard2View extends View
       }
       y += row.height * _tc.row_height;
     }
+  }
+
+  /** Whether to hide the less important symbols. They are shown when Shift is
+      pressed by the user, not when it is due to auto-capitalisation. Special
+      layouts, which have no script, are not affected. */
+  private boolean should_quiet_labels()
+  {
+    if (!_config.quiet_labels || _keyboard.script == null)
+      return false;
+    int shift = _pointers.getKeyFlags(KeyValue.SHIFT);
+    return shift == -1 || (shift & Pointers.FLAG_P_FAKE) != 0;
+  }
+
+  /** The symbol typed by a long press and the editing functions such as copy
+      and paste, which are in the south-east corner. */
+  static boolean is_main_sublabel(KeyboardData.Key k, int i)
+  {
+    return (i == 2 && Pointers.is_text(k.keys[i]))
+      || (i == 4 && k.keys[i].getKind() == KeyValue.Kind.Editing);
   }
 
   @Override
