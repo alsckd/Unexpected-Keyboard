@@ -29,7 +29,6 @@ public class HangulTest
   {
     assertEquals("가", type("ㄱ", "ㅏ"));
     assertEquals("아", type("ㅇ", "ㅏ"));
-    assertEquals("아", type("ㅏ"));
   }
 
   @Test
@@ -77,6 +76,17 @@ public class HangulTest
     assertEquals("ㄱ", type("ㄱ"));
     assertEquals("ㄱㄴ", type("ㄱ", "ㄴ"));
     assertEquals("간ㄷ", type("ㄱ", "ㅏ", "ㄴ", "ㄷ"));
+  }
+
+  @Test
+  public void vowel_without_a_consonant()
+  {
+    assertEquals("ㅏ", type("ㅏ"));
+    assertEquals("ㅠㅠ", type("ㅠ", "ㅠ"));
+    assertEquals("ㅡㅡ", type("ㅡ", "ㅡ"));
+    assertEquals("ㅘ", type("ㅗ", "ㅏ"));
+    assertEquals("ㅏ나", type("ㅏ", "ㄴ", "ㅏ"));
+    assertEquals("네ㅠㅠ", type("ㄴ", "ㅔ", "ㅠ", "ㅠ"));
   }
 
   @Test

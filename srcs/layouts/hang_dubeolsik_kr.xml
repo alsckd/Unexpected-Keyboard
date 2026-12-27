@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <keyboard name="두벌식 (Korean)" script="hangul">
+  <modmap>
+    <shift a="ㅂ" b="ㅃ"/>
+    <shift a="ㅈ" b="ㅉ"/>
+    <shift a="ㄷ" b="ㄸ"/>
+    <shift a="ㄱ" b="ㄲ"/>
+    <shift a="ㅅ" b="ㅆ"/>
+    <shift a="ㅐ" b="ㅒ"/>
+    <shift a="ㅔ" b="ㅖ"/>
+  </modmap>
   <row>
     <key key0="ㅂ" key2="1" key3="ㅄ" key4="ㅃ"/>
     <key key0="ㅈ" key1="~" key2="2" key3="ㄵ" key4="ㅉ"/>

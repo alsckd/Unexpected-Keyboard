@@ -14,8 +14,8 @@ import java.util.List;
     syllable.
 
     The rendering rules are the standard ones:
-    - a syllable starts with a consonant, or with a silent ㅇ when it starts
-      with a vowel;
+    - a syllable starts with a consonant. A vowel that does not follow a
+      consonant is left as it is, so that ㅠㅠ can be typed;
     - compound vowels (ㅘ, ㅢ, …) and compound finals (ㄳ, ㄺ, …) are assembled
       from their components, which is why the compound jamo found on the layout
       are expanded when they are typed;
@@ -78,8 +78,6 @@ public final class Hangul implements Composer
   /** The final consonants, in the order used by the Unicode Hangul Syllables
       block. The first entry is the absence of a final consonant. */
   private static final String FINALS = "\0ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ";
-  /** Index of the silent consonant in [INITIALS]. */
-  private static final int SILENT = 11;
   private static final char FIRST_SYLLABLE = 0xAC00;
 
   /** Expand the compound jamo that appear on the layout into the elementary
@@ -147,7 +145,7 @@ public final class Hangul implements Composer
       }
       else
       {
-        initial = SILENT;
+        initial = -1;
       }
       int medial = -1;
       if (i < n && is_vowel(jamo.charAt(i)))
@@ -166,6 +164,12 @@ public final class Hangul implements Composer
       {
         // A consonant that is not followed by a vowel is left as it is.
         out.append(INITIALS.charAt(initial));
+        continue;
+      }
+      if (initial < 0)
+      {
+        // A vowel that is not preceded by a consonant is left as it is.
+        out.append(MEDIALS.charAt(medial));
         continue;
       }
       int fin = 0;

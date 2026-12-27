@@ -150,9 +150,40 @@ public final class KeyEventHandler
     _typedword.refresh_current_word();
   }
 
-  /** Selection has been updated. */
-  public void selection_updated(int oldSelStart, int newSelStart, int newSelEnd)
+  /** Forget the composition when the cursor was moved away from it or when the
+      app changed its text, for example after sending a message. Otherwise, the
+      next key would write the old composition again.
+
+      Updates are asynchronous and might describe a state older than the last
+      key. The editor is queried before giving up the composition. */
+  void check_composition(int selStart, int selEnd, int composingEnd)
   {
+    if (!has_composition()
+        || (selStart == selEnd && selStart == composingEnd))
+      return;
+    InputConnection conn = _recv.getCurrentInputConnection();
+    if (conn == null)
+      return;
+    String text = _composer.text();
+    if (selStart == selEnd
+        && is_before_cursor(text, conn.getTextBeforeCursor(text.length(), 0)))
+      return;
+    _composer.reset();
+    conn.finishComposingText();
+  }
+
+  /** Whether the composition [text] is still in front of the cursor. [before]
+      is [null] when the editor can't tell. */
+  static boolean is_before_cursor(String text, CharSequence before)
+  {
+    return before == null || text.contentEquals(before);
+  }
+
+  /** Selection has been updated. */
+  public void selection_updated(int oldSelStart, int newSelStart, int newSelEnd,
+      int composingEnd)
+  {
+    check_composition(newSelStart, newSelEnd, composingEnd);
     _autocap.selection_updated(oldSelStart, newSelStart);
     _typedword.selection_updated(oldSelStart, newSelStart, newSelEnd);
   }
