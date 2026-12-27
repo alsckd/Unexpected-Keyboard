@@ -452,6 +452,21 @@ public final class Pointers implements Handler.Callback
     // Special keys
     if (kv.hasFlagsAny(KeyValue.FLAG_SPECIAL))
       return;
+    // Long pressing a character selects the symbol in the north-east corner.
+    // Characters do not repeat.
+    if (is_text(kv))
+    {
+      if (ptr.gesture != null)
+        return;
+      KeyValue corner = _handler.modifyKey(ptr.key.keys[2], ptr.modifiers);
+      if (corner != null && is_text(corner))
+      {
+        ptr.value = corner;
+        ptr.flags = pointer_flags_of_kv(corner);
+        _handler.onPointerDown(corner, true);
+      }
+      return;
+    }
     // For every other keys, key-repeat
     if (_config.keyrepeat_enabled)
     {
@@ -459,6 +474,12 @@ public final class Pointers implements Handler.Callback
       _longpress_handler.sendEmptyMessageDelayed(ptr.timeoutWhat,
           _config.longPressInterval);
     }
+  }
+
+  static boolean is_text(KeyValue kv)
+  {
+    return kv.getKind() == KeyValue.Kind.Char
+      || kv.getKind() == KeyValue.Kind.String;
   }
 
   // Sliding
